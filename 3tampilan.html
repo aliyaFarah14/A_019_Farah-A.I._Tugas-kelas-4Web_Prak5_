@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multi-Tool Dashboard</title>
+  <!-- Tailwind CSS via CDN (for prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wib: '#0d9488', // Teal for WIB clock
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Optional: smoother button press */
+    .btn:active { transform: scale(0.98); }
+    /* Prevent calculator button text select */
+    .calc-btn { user-select: none; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-6">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-2xl md:text-3xl font-bold text-center mb-6 text-gray-800">Multi-Tool Dashboard</h1>
+
+    <!-- Grid Layout-->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!--To-Do List-->
+      <section class="bg-white rounded-xl shadow-md p-5">
+        <h2 class="text-xl font-semibold text-gray-700 mb-4">To-Do List</h2>
+        <div class="flex gap-2 mb-4">
+          <input 
+            type="text" 
+            id="task-input"
+            placeholder="Enter a new task…"
+            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <button 
+            id="add-task-btn"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-medium"
+          >
+            Add Task
+          </button>
+        </div>
+        <ul id="task-list" class="space-y-2">
+        </ul>
+        <p id="empty-message" class="text-gray-500 text-center mt-4 hidden">
+          No tasks yet. Add one above!
+        </p>
+      </section>
+
+      <!--Calculator-->
+      <section class="bg-white rounded-xl shadow-md p-5">
+        <h2 class="text-xl font-semibold text-gray-700 mb-4">Calculator</h2>
+        <div class="mb-4">
+          <div id="display" class="bg-gray-100 text-right text-2xl md:text-3xl font-mono p-4 rounded-lg h-16 overflow-hidden">
+            0
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <!-- Row 1 -->
+          <button class="calc-btn bg-red-500 text-white p-3 rounded-lg font-bold hover:bg-red-600">C</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">÷</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">×</button>
+          <button class="calc-btn bg-amber-500 text-white p-3 rounded-lg hover:bg-amber-600">⌫</button>
+          <!-- Row 2 -->
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">7</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">8</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">9</button>
+          <button class="calc-btn bg-amber-500 text-white p-3 rounded-lg hover:bg-amber-600">−</button>
+          <!-- Row 3 -->
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">4</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">5</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">6</button>
+          <button class="calc-btn bg-amber-500 text-white p-3 rounded-lg hover:bg-amber-600">+</button>
+          <!-- Row 4 -->
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">1</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">2</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">3</button>
+          <button class="calc-btn row-span-2 bg-green-500 text-white p-3 rounded-lg hover:bg-green-600">=</button>
+          <!-- Row 5 -->
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">0</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">.</button>
+          <button class="calc-btn bg-gray-200 text-gray-800 p-3 rounded-lg hover:bg-gray-300">±</button>
+        </div>
+      </section>
+
+      <!--Digital Clock (WIB)-->
+      <section class="bg-white rounded-xl shadow-md p-5 flex flex-col items-center justify-center">
+        <h2 class="text-xl font-semibold text-gray-700 mb-2">Digital Clock</h2>
+        <p class="text-sm text-gray-500 mb-1">Waktu Indonesia Barat (WIB)</p>
+        <div id="clock" class="text-wib text-4xl md:text-5xl font-bold font-mono tracking-wider">
+          00:00:00
+        </div>
+        <p id="date" class="text-gray-600 mt-2 text-sm">
+          Rabu, 11 November 2025
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script src="3tampilan.js"></script>
+</body>
+</html>

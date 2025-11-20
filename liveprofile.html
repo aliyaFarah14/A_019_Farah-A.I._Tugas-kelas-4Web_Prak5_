@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Profile Card Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              bg: '#fdf7f7',        
+              card: '#e8f5f2',     
+              input: '#fef9f5',     
+              accent: '#ff8a80',    
+              accentLight: '#ffd1ca',
+              text: '#333333',     
+              textLight: '#6b7280', 
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      background-color: #fdf7f7;
+      color: #333333;
+    }
+    #preview-image {
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-pastel-bg min-h-screen p-4 md:p-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl md:text-4xl font-bold text-pastel-text mb-3">
+        Live Profile Card Editor
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Editor Panel -->
+      <div class="bg-white rounded-2xl p-6 md:p-7 shadow-lg border border-pastel-card">
+        <h2 class="text-xl font-semibold text-pastel-text mb-6">Edit Profile</h2>
+        
+        <div class="space-y-6">
+          <!--Image URL-->
+          <div>
+            <label for="image-url" class="block text-sm font-medium text-pastel-textLight mb-2">Image URL</label>
+            <input 
+              type="url" 
+              id="image-url"
+              placeholder="Paste image URL Anda di sini. . ."
+              class="w-full px-4 py-3.5 bg-pastel-input text-pastel-text rounded-xl focus:outline-none focus:ring-2 focus:ring-pastel-accent focus:ring-opacity-50 focus:bg-white transition"
+            />
+            <p class="mt-1 text-xs text-pastel-textLight">Tip: Use any direct image URL (.jpg, .png)</p>
+          </div>
+
+          <!--Nama-->
+          <div>
+            <label for="name" class="block text-sm font-medium text-pastel-textLight mb-2">Nama</label>
+            <input 
+              type="text" 
+              id="name"
+              placeholder="Ketik nama Anda di sini. . ."
+              class="w-full px-4 py-3.5 bg-pastel-input text-pastel-text rounded-xl focus:outline-none focus:ring-2 focus:ring-pastel-accent focus:ring-opacity-50 focus:bg-white transition"
+              value="Farah A. I."
+            />
+          </div>
+
+          <!--Job Title-->
+          <div>
+            <label for="job-title" class="block text-sm font-medium text-pastel-textLight mb-2">Pekerjaan</label>
+            <input 
+              type="text" 
+              id="job-title"
+              placeholder="Ketik Pekerjaan Anda di sini. . ."
+              class="w-full px-4 py-3.5 bg-pastel-input text-pastel-text rounded-xl focus:outline-none focus:ring-2 focus:ring-pastel-accent focus:ring-opacity-50 focus:bg-white transition"
+              value="Mahasiswa Sistem Informasi"
+            />
+          </div>
+
+          <!--Bio-->
+          <div>
+            <label for="bio" class="block text-sm font-medium text-pastel-textLight mb-2">Bio</label>
+            <textarea 
+              id="bio"
+              rows="4"
+              placeholder="Ketik bio Anda secara singkat..."
+              class="w-full px-4 py-3.5 bg-pastel-input text-pastel-text rounded-xl focus:outline-none focus:ring-2 focus:ring-pastel-accent focus:ring-opacity-50 focus:bg-white transition resize-none"
+            >Suka me time sambil denger musik, baca, dan bikin kue kering . . .</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!--Live Preview Card-->
+      <div class="flex items-center justify-center">
+        <div 
+          id="profile-card"
+          class="bg-pastel-card rounded-2xl overflow-hidden shadow-xl w-full max-w-md border border-pastel-accentLight"
+        >
+          <!--Profile Image-->
+          <div class="h-52 bg-gradient-to-br from-teal-50 to-cyan-50 flex items-center justify-center">
+            <img 
+              id="preview-image" 
+              src="aku.jpg"
+              alt="Profile preview"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://ui-avatars.com/api/?name=A&background=81d4fa&color=333333&size=400'; this.style.opacity='1';"
+            />
+          </div>
+
+          <!--CardContent -->
+          <div class="p-7 text-center">
+            <h3 id="preview-name" class="text-2xl font-bold text-pastel-text mb-2">Farah A. I.</h3>
+            <p id="preview-job" class="text-pastel-accent font-medium mb-4">Enjoys simple joys</p>
+            <p id="preview-bio" class="text-pastel-textLight leading-relaxed">
+              Me time, musik lembut, dan aroma kue hangat di sore hari.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

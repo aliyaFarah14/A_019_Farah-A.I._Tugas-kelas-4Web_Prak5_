@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tebak Angka</title>
+  <link rel="stylesheet" href="tebakangka.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Tebak Angka</h1>
+    <p class="instructions">Aku lagi mikirin angka 1–20. Coba tebak, cuma punya 10 kesempatan!</p>
+    
+    <div class="input-group">
+      <input type="number" id="guess-input" min="1" max="20" placeholder="Masukkan tebakan...">
+      <button id="guess-btn">Gas Tebak</button>
+    </div>
+
+    <p id="message" class="message"></p>
+    <p id="attempts" class="attempts">Sisa kesempatan: <span id="attempts-count">cepuyyuh</span></p>
+
+    <div class="circles">
+      <div class="circle red"></div>
+      <div class="circle blue"></div>
+      <div class="circle green"></div>
+    </div>
+  </div>
+
+  <script src="tebak angka.js"></script>
+</body>
+</html>

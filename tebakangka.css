@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #d7a754;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background-color: rgb(238, 222, 198);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.instructions {
+  color: #555;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.input-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#guess-input {
+  width: 120px;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#guess-input:focus {
+  border-color: #4caf50;
+}
+
+#guess-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background-color: #7e4e0b; /* red */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#guess-btn:hover {
+  background-color: #753b43;
+}
+
+.message {
+  min-height: 1.5rem;
+  margin: 1rem 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.attempts {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.circles {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.red {
+  background-color: #362c2c;
+}
+
+.blue {
+  background-color: #515438;
+}
+
+.green {
+  background-color: #a34a05;
+}
